@@ -26,3 +26,12 @@ starts; the first startup can take a little while because the rating file is
 large. Book covers load from Open Library by ISBN; if an edition has no cover,
 the app shows a designed placeholder instead. To use a different local port,
 run `python app.py --port 8080`.
+
+## Deploy to Netlify
+
+The Netlify build serves the static frontend and uses a Node function for the
+recommendation API. Connect this repository to Netlify; the `netlify.toml`
+configuration publishes `static/` and bundles the two required CSV files with
+the function. `Users.csv` is not needed.
+
+To run the Node recommender tests, run `npm install` followed by `npm test`.
